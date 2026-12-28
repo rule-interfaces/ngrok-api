@@ -1,0 +1,125 @@
+public import Form
+public import Form_Macros
+public import HTTP
+import HTTP_Router_Form
+public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
+public import Interface
+public import JSON
+public import JSON_Macros
+public import Ngrok_Types
+
+extension NgrokContracts2 {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct SshCredentials: SshCredentials.Interface, Sendable {
+        public protocol Interface {
+            func list(_ query: NgrokContracts2.SshCredentials.Request.ListQuery) async throws(Ngrok.Failure) -> Ngrok.SSHCredentialList
+            func create(_ request: NgrokContracts2.SshCredentials.Request.Create) async throws(Ngrok.Failure) -> Ngrok.SSHCredential
+            func get(id: String) async throws(Ngrok.Failure) -> Ngrok.SSHCredential
+            func update(id: String, _ request: NgrokContracts2.SshCredentials.Request.Update) async throws(Ngrok.Failure) -> Ngrok.SSHCredential
+            func delete(id: String) async throws(Ngrok.Failure)
+        }
+    }
+}
+
+extension NgrokContracts2.SshCredentials: HTTP.Interface {}
+
+extension NgrokContracts2.SshCredentials.List: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "ssh_credentials"
+        HTTP.Query.form(NgrokContracts2.SshCredentials.Request.ListQuery.self)
+    }
+}
+
+extension NgrokContracts2.SshCredentials.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "ssh_credentials"
+        HTTP.Body.json(NgrokContracts2.SshCredentials.Request.Create.self)
+    }
+}
+
+extension NgrokContracts2.SshCredentials.Get: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "ssh_credentials"
+        \.id
+    }
+}
+
+extension NgrokContracts2.SshCredentials.Update: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .patch
+        "ssh_credentials"
+        \.id
+        HTTP.Body.json(NgrokContracts2.SshCredentials.Request.Update.self)
+    }
+}
+
+extension NgrokContracts2.SshCredentials.Delete: HTTP.Acknowledged {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "ssh_credentials"
+        \.id
+    }
+}
+
+extension NgrokContracts2.SshCredentials {
+    public enum Request {}
+}
+
+extension NgrokContracts2.SshCredentials.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var beforeId: String?
+        public var limit: String?
+        public var filter: String?
+
+        public init(beforeId: String? = nil, limit: String? = nil, filter: String? = nil) {
+            self.beforeId = beforeId
+            self.limit = limit
+            self.filter = filter
+        }
+    }
+}
+
+extension NgrokContracts2.SshCredentials.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var publicKey: String
+        public var acl: [String]?
+        public var description: String?
+        public var metadata: String?
+        public var ownerId: String?
+
+        public init(publicKey: String, acl: [String]? = nil, description: String? = nil, metadata: String? = nil, ownerId: String? = nil) {
+            self.publicKey = publicKey
+            self.acl = acl
+            self.description = description
+            self.metadata = metadata
+            self.ownerId = ownerId
+        }
+    }
+}
+
+extension NgrokContracts2.SshCredentials.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var acl: [String]?
+        public var description: String?
+        public var metadata: String?
+
+        public init(acl: [String]? = nil, description: String? = nil, metadata: String? = nil) {
+            self.acl = acl
+            self.description = description
+            self.metadata = metadata
+        }
+    }
+}

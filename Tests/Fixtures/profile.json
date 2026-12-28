@@ -1,0 +1,1153 @@
+{
+  "namespace": "Ngrok",
+  "omitted": [
+    "ngrok-version"
+  ],
+  "steps": {
+    "/edges/https/{edge_id}": "https",
+    "/event_subscriptions/{subscription_id}": "eventSubscriptions",
+    "/event_subscriptions/{subscription_id}/sources/{type}": "sources"
+  },
+  "corrections": {
+    "paths": {
+      "/access_tokens": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/agent_ingresses": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api_keys": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/app/sessions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/app/users": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/backends/failover": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/backends/http_response": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/backends/static": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/backends/tunnel_group": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/backends/weighted": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/bot_users": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/certificate_authorities": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/credentials": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/edges/https": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/edges/tcp": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/edges/tls": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/endpoints": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/event_destinations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/event_subscriptions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/event_subscriptions/{subscription_id}/sources": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/ip_policies": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/ip_policy_rules": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/ip_restrictions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/reserved_addrs": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/reserved_domains": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/service_users": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/ssh_certificate_authorities": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/ssh_credentials": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/ssh_host_certificates": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/ssh_user_certificates": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/tls_certificates": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/tunnel_sessions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/tunnels": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/vault_secrets": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/vaults": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/vaults/{id}/secrets": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/edges/https/{edge_id}/routes/{id}/backend": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointBackendMutate"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/https/{edge_id}/routes/{id}/circuit_breaker": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointCircuitBreaker"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/https/{edge_id}/routes/{id}/compression": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointCompression"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/https/{edge_id}/routes/{id}/ip_restriction": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointIPPolicyMutate"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/https/{edge_id}/routes/{id}/oauth": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointOAuth"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/https/{edge_id}/routes/{id}/oidc": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointOIDC"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/https/{edge_id}/routes/{id}/request_headers": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointRequestHeaders"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/https/{edge_id}/routes/{id}/response_headers": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointResponseHeaders"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/https/{edge_id}/routes/{id}/saml": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointSAMLMutate"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/https/{edge_id}/routes/{id}/traffic_policy": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointTrafficPolicy"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/https/{edge_id}/routes/{id}/user_agent_filter": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointUserAgentFilter"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/https/{edge_id}/routes/{id}/webhook_verification": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointWebhookValidation"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/https/{edge_id}/routes/{id}/websocket_tcp_converter": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointWebsocketTCPConverter"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/https/{id}/mutual_tls": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointMutualTLSMutate"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/https/{id}/tls_termination": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointTLSTerminationAtEdge"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/tcp/{id}/backend": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointBackendMutate"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/tcp/{id}/ip_restriction": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointIPPolicyMutate"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/tcp/{id}/traffic_policy": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointTrafficPolicy"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/tls/{id}/backend": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointBackendMutate"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/tls/{id}/ip_restriction": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointIPPolicyMutate"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/tls/{id}/mutual_tls": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointMutualTLSMutate"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/tls/{id}/tls_termination": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointTLSTermination"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/edges/tls/{id}/traffic_policy": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointTrafficPolicy"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "APIKey": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "AbuseReport": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "AgentIngress": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "AgentIngressCertJob": {
+          "properties": {
+            "retries_at": {
+              "format": "date-time"
+            },
+            "started_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "AgentIngressCertStatus": {
+          "properties": {
+            "renews_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "ApplicationSession": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            },
+            "expires_at": {
+              "format": "date-time"
+            },
+            "last_active": {
+              "format": "date-time"
+            }
+          }
+        },
+        "ApplicationUser": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            },
+            "last_active": {
+              "format": "date-time"
+            },
+            "last_login": {
+              "format": "date-time"
+            }
+          }
+        },
+        "BotUser": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "CertificateAuthority": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            },
+            "not_after": {
+              "format": "date-time"
+            },
+            "not_before": {
+              "format": "date-time"
+            }
+          }
+        },
+        "Credential": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "Endpoint": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            },
+            "updated_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "EventDestination": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "EventSubscription": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "FailoverBackend": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "HTTPResponseBackend": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            },
+            "headers": {
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "HTTPSEdge": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "HTTPSEdgeRoute": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "IPPolicy": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "IPPolicyRule": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "IPRestriction": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "PersonalAccessToken": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            },
+            "expires_at": {
+              "format": "date-time"
+            },
+            "revoked_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "PersonalAccessTokenCreate": {
+          "properties": {
+            "expires_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "ReservedAddr": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "ReservedDomain": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "ReservedDomainCertJob": {
+          "properties": {
+            "retries_at": {
+              "format": "date-time"
+            },
+            "started_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "ReservedDomainCertStatus": {
+          "properties": {
+            "renews_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "SSHCertificateAuthority": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "SSHCredential": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "SSHHostCertificate": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            },
+            "valid_after": {
+              "format": "date-time"
+            },
+            "valid_until": {
+              "format": "date-time"
+            }
+          }
+        },
+        "SSHHostCertificateCreate": {
+          "properties": {
+            "valid_after": {
+              "format": "date-time"
+            },
+            "valid_until": {
+              "format": "date-time"
+            }
+          }
+        },
+        "SSHUserCertificate": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            },
+            "valid_after": {
+              "format": "date-time"
+            },
+            "valid_until": {
+              "format": "date-time"
+            },
+            "critical_options": {
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "extensions": {
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "SSHUserCertificateCreate": {
+          "properties": {
+            "valid_after": {
+              "format": "date-time"
+            },
+            "valid_until": {
+              "format": "date-time"
+            },
+            "critical_options": {
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "extensions": {
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "Secret": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            },
+            "updated_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "ServiceUser": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "StaticBackend": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "TCPEdge": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "TLSCertificate": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            },
+            "issued_at": {
+              "format": "date-time"
+            },
+            "not_after": {
+              "format": "date-time"
+            },
+            "not_before": {
+              "format": "date-time"
+            }
+          }
+        },
+        "TLSEdge": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "Tunnel": {
+          "properties": {
+            "started_at": {
+              "format": "date-time"
+            },
+            "labels": {
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "TunnelGroupBackend": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            },
+            "labels": {
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "TunnelSession": {
+          "properties": {
+            "started_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "Vault": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            },
+            "updated_at": {
+              "format": "date-time"
+            }
+          }
+        },
+        "WeightedBackend": {
+          "properties": {
+            "created_at": {
+              "format": "date-time"
+            },
+            "backends": {
+              "additionalProperties": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          }
+        },
+        "PersonalAccessTokenUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "Item": {
+          "properties": {
+            "id": null
+          },
+          "additionalProperties": false
+        },
+        "AgentIngressUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "APIKeyUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "FailoverBackendUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "HTTPResponseBackendUpdate": {
+          "properties": {
+            "id": null,
+            "headers": {
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "StaticBackendUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "TunnelGroupBackendUpdate": {
+          "properties": {
+            "id": null,
+            "labels": {
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "WeightedBackendUpdate": {
+          "properties": {
+            "id": null,
+            "backends": {
+              "additionalProperties": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          }
+        },
+        "BotUserUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "CertificateAuthorityUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "CredentialUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "HTTPSEdgeRouteCreate": {
+          "properties": {
+            "edge_id": null
+          }
+        },
+        "HTTPSEdgeRouteUpdate": {
+          "properties": {
+            "edge_id": null,
+            "id": null
+          }
+        },
+        "HTTPSEdgeUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "TCPEdgeUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "TLSEdgeUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "EndpointUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "EventDestinationUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "EventSubscriptionUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "EventSourceCreate": {
+          "properties": {
+            "subscription_id": null
+          }
+        },
+        "EventSourceUpdate": {
+          "properties": {
+            "subscription_id": null,
+            "type": null
+          },
+          "additionalProperties": false
+        },
+        "IPPolicyUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "IPPolicyRuleUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "IPRestrictionUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "ReservedAddrUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "ReservedDomainUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "ServiceUserUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "SSHCertificateAuthorityUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "SSHCredentialUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "SSHHostCertificateUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "SSHUserCertificateUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "TLSCertificateUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "TunnelSessionsUpdate": {
+          "properties": {
+            "id": null
+          },
+          "additionalProperties": false
+        },
+        "SecretUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "VaultUpdate": {
+          "properties": {
+            "id": null
+          }
+        },
+        "EndpointRequestHeaders": {
+          "properties": {
+            "add": {
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "EndpointResponseHeaders": {
+          "properties": {
+            "add": {
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "HTTPResponseBackendCreate": {
+          "properties": {
+            "headers": {
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "TunnelGroupBackendCreate": {
+          "properties": {
+            "labels": {
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "WeightedBackendCreate": {
+          "properties": {
+            "backends": {
+              "additionalProperties": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
