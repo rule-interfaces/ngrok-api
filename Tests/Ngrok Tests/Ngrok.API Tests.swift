@@ -26,6 +26,13 @@ extension `Ngrok.API Tests` {
     }
 
     @Test
+    func `a key made from a string is written as that string`() {
+        let text = Swift.String(repeating: "k", count: 3)
+
+        #expect(Ngrok.Key(text).description == text)
+    }
+
+    @Test
     func `a list is read with its next page and its moments`() async throws {
         let ngrok = Self.answering(
             .ok,
@@ -43,6 +50,34 @@ extension `Ngrok.API Tests` {
         let ngrok = Self.answering(.init(429), #"{"error_code":"ERR_NGROK_226","status_code":429,"msg":"Too many requests"}"#)
 
         await #expect(throws: Ngrok.Failure.refused(.init(429), code: "ERR_NGROK_226", reason: "Too many requests")) {
+            _ = try await ngrok.apiKeys("ak_1").get()
+        }
+    }
+
+    @Test
+    func `a refusal is written as it is read`() throws {
+        let failure = Ngrok.Failure.refused(.badRequest, code: "ERR_NGROK_206", reason: "no")
+        var response = HTTP.Router.Response(status: .ok)
+        try Ngrok.Failure.refusal.serialize(failure, into: &response)
+
+        #expect(try Ngrok.Failure.refusal.parse(&response) == failure)
+    }
+
+    @Test
+    func `a call that does not reach ngrok fails as unreachable`() async {
+        struct Offline: Swift.Error {}
+        let ngrok = Ngrok.Path(Ngrok.API(sending: { _ in throw Offline() }))
+
+        await #expect(throws: Ngrok.Failure.unreachable) {
+            _ = try await ngrok.apiKeys("ak_1").get()
+        }
+    }
+
+    @Test
+    func `a reply that is not the key asked for fails as unreadable`() async {
+        let ngrok = Self.answering(.ok, "not JSON")
+
+        await #expect(throws: Ngrok.Failure.unreadable) {
             _ = try await ngrok.apiKeys("ak_1").get()
         }
     }
