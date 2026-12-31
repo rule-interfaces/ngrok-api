@@ -1,12 +1,13 @@
 # Notice
 
 `openapi.json` in this folder is ngrok's description of the ngrok API, copied from
-https://github.com/ngrok/ngrok-openapi at commit `ac00ed32b7f30bdc70eae6a2ed9accc59bbf99da` (committed
-21 December 2026), where it is named `ngrok.json`. It was copied on 28 December 2026; it was then the newest
-version there. It is licensed under the MIT License, the text of which is in `LICENSE`, unchanged from that commit,
-Copyright 2021 ngrok, Inc.
+https://github.com/ngrok/ngrok-openapi, where it is named `ngrok.json`. The weekly update
+(`.github/workflows/update.yml`) copies it again from the address in `source.json`, so the history of the file says
+when its copy was made. It is licensed under the MIT License,
+the text of which is in `LICENSE`, unchanged from there, Copyright 2021 ngrok, Inc.; the update stops when that text
+changes.
 
-The file was renamed and not otherwise changed: it is byte-identical to the one at that commit.
+The file is renamed and not otherwise changed.
 
 ## Corrections
 

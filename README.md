@@ -1121,6 +1121,6 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ## Notice
 
-`Tests/Fixtures/openapi.json` is ngrok's own description, 247 operations, copied unchanged from [ngrok/ngrok-openapi](https://github.com/ngrok/ngrok-openapi/blob/ac00ed32b7f30bdc70eae6a2ed9accc59bbf99da/ngrok.json). It keeps its own licence, the MIT License in `Tests/Fixtures/LICENSE`; the licences of this package cover only what we add. This package is independent of ngrok, which neither makes nor endorses it.
+`Tests/Fixtures/openapi.json` is ngrok's own description, copied unchanged each week from [ngrok/ngrok-openapi](https://github.com/ngrok/ngrok-openapi/blob/main/ngrok.json). It keeps its own licence, the MIT License in `Tests/Fixtures/LICENSE`; the licences of this package cover only what we add. This package is independent of ngrok, which neither makes nor endorses it.
 
 The generated code follows ngrok's Go client where the description differs from it; `Tests/Fixtures/NOTICE.md` lists where. `swift run --traits Generator "Ngrok Generator" generate` writes the code again, and `coverage` in the place of `generate` lists what is missing.
