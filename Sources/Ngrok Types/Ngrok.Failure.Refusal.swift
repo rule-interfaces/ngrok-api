@@ -39,13 +39,13 @@ extension Ngrok.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Ngrok.Failure.Explanation.coder.serialize(Ngrok.Failure.Explanation(status: Int64(status.code), code: code, msg: reason), into: &text)
+            text = try Ngrok.Failure.Explanation.coder.serialize(Ngrok.Failure.Explanation(status: Int64(status.code), code: code, msg: reason))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
