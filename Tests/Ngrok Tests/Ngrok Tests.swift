@@ -19,7 +19,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .created, headers: [], content: #"{"id":"ak_1","token":"t"}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .created, headers: [], content: [Byte](utf8: #"{"id":"ak_1","token":"t"}"#))
             }
             let client = try Ngrok.client(key: "key", over: network)
 
@@ -31,7 +31,7 @@
             #expect(request.headers[.authorization].map(\.text) == ["Bearer key"])
             #expect(request.headers[.init(unchecked: "ngrok-version")].map(\.text) == ["2"])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
-            #expect(Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"description":"build"}"#)
+            #expect(Swift::String(decoding: request.content ?? [], as: UTF8.self) == #"{"description":"build"}"#)
             #expect(key.token == "t")
         }
     }

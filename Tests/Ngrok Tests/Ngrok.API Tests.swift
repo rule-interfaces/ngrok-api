@@ -14,13 +14,13 @@ import Testing
 
 extension `Ngrok.API Tests` {
     static func text(_ content: [Byte]?) -> Swift.String {
-        Swift::String(decoding: (content ?? []).map(\.bitPattern), as: UTF8.self)
+        Swift::String(decoding: content ?? [], as: UTF8.self)
     }
 
     static func answering(_ status: IETF.RFC.`9110`.Status, _ body: Swift.String = "") -> Ngrok.Path {
         Ngrok.Path(
             Ngrok.API(sending: { _ in
-                HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body))
             })
         )
     }
